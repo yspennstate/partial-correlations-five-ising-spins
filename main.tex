@@ -1,0 +1,523 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{array,longtable}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Partial correlations of five Ising spins},pdfauthor={Yitzchak Shmalo}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\setlength{\emergencystretch}{2em}
+
+\title{Partial correlations of five Ising spins}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research
+partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Take a ferromagnetic Ising model with pair interactions and no external field on a finite graph, and any five of its
+spins. We prove that the inverse of their correlation matrix has nonpositive off-diagonal entries: the linear partial
+correlation of two spins given at most three others is nonnegative, whatever the rest of the graph is. This answers,
+for five spins, a question posed by Sokal in 1982, who knew the sign for Ising models of up to three sites. The
+partial covariance is a sum of an average conditional covariance, nonnegative by the Fortuin--Kasteleyn--Ginibre
+inequality, and a term that comes from the nonlinear part of the conditional means. That term vanishes for at most
+two conditioning spins. For three it is a product of two cubic coefficients, which we show to be nonpositive. The
+statement fails for spin-one models with the same interactions.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Ising model, partial correlation, inverse M-matrix, total positivity, correlation inequalities.
+
+\noindent\textbf{MSC 2020:} 82B20, 60K35, 62H20, 15B48.
+
+\section{Introduction}
+
+Let $V$ be a finite set and $J=(J_{uv})_{u\ne v}$ a symmetric array of nonnegative numbers. The ferromagnetic Ising
+model with couplings $J$ and no external field is the probability measure
+\begin{equation}\label{eq:mu}
+  \mu(s)=\frac1Z\exp\Bigl(\sum_{\{u,v\}}J_{uv}s_us_v\Bigr),\qquad s\in\{-1,1\}^V .
+\end{equation}
+We write $\la\cdot\ra$ for its expectation. The spins are centred, $\la s_u\ra=0$, so the covariance matrix of a set
+$W\subset V$ of spins is the correlation matrix $G_W=(\la s_xs_y\ra)_{x,y\in W}$. It is positive definite, because
+$\mu$ charges every configuration and the coordinate functions are linearly independent.
+
+For a centred Gaussian vector, the inverse covariance matrix has nonpositive off-diagonal entries exactly when the
+density is multivariate totally positive of order two, a fact that goes back to Karlin and
+Rinott~\cite{KR83}; such a covariance matrix is called an \emph{inverse M-matrix}~\cite{Joh82}. The
+measure~\eqref{eq:mu} is totally positive in this sense for every $J\ge0$~\cite{KR80,FLSUWZ17,LUZ21}, but the correlation matrix of Ising spins is not determined by
+the interaction in a linear way, so the Gaussian argument does not apply. The question whether the inverse
+correlation matrix of a lattice spin model has nonpositive off-diagonal entries was raised by
+Sokal~\cite[Section~5, item~1a]{Sok82}, who met this matrix as the inverse propagator in his Conjecture~3.2 on
+the six-point function of lattice $\varphi^4$ models. He asks for a proof or disproof ``for a suitable class of
+lattice models'', records that the sign is known for Gaussian ferromagnets and for spin-$\tfrac12$ Ising models of
+up to three sites, and asks for an argument that is algebraic or combinatorial and does not use the geometry of
+the lattice. We prove that the Gaussian statement survives for up to five Ising spins, by such an argument. For four spins the proof uses only positive association and the symmetry
+$s\mapsto-s$; for five it uses the pair structure of the interaction as well, and the statement fails for spin-one
+models with the same interactions (Remark~\ref{rem:sharp}).
+
+\begin{theorem}\label{thm:main}
+Let $\mu$ be the ferromagnetic Ising model~\eqref{eq:mu} on a finite set $V$, with no external field, and let
+$W\subset V$ have at most five elements. Then every off-diagonal entry of $G_W^{-1}$ is nonpositive.
+\end{theorem}
+
+The set $V\setminus W$ of unobserved spins is arbitrary. Since $G_W$ is positive definite, the theorem says that
+$G_W^{-1}$ is a symmetric nonsingular M-matrix. The proof is at the end of Section~\ref{sec:split}, given
+Proposition~\ref{prop:cubic}, which is proved in Section~\ref{sec:cubic}. For $a,b\in W$ and
+$R=W\setminus\{a,b\}$ the entry
+$(G_W^{-1})_{ab}$ has the sign opposite to that of the partial covariance of $s_a$ and $s_b$ given $s_R$, that is, of
+the covariance of the residuals of $s_a$ and $s_b$ after linear regression on the spins of $R$ (see~\eqref{eq:schur}).
+
+\begin{corollary}\label{cor:partial}
+In the setting of Theorem~\ref{thm:main}, for distinct $a,b\in V$ and $R\subset V\setminus\{a,b\}$ with $|R|\le3$,
+the linear partial correlation of $s_a$ and $s_b$ given $(s_r)_{r\in R}$ is nonnegative.
+\end{corollary}
+
+\emph{What was known.} The conditional covariance of two spins given the values of others is nonnegative by the
+Fortuin--Kasteleyn--Ginibre (FKG) inequality~\cite{FKG71}, since conditioning on spins of a ferromagnet produces a ferromagnet with external fields.
+The partial covariance is a different quantity: it subtracts the best linear predictor, not the conditional mean.
+For one conditioning spin $r$ it equals $\la s_as_b\ra-\la s_as_r\ra\la s_rs_b\ra$, which is nonnegative by
+Griffiths' second inequality~\cite{Gri67,KS68}, since $s_as_r\cdot s_rs_b=s_as_b$. This is the case of three
+sites recorded by Sokal~\cite{Sok82}. When the graph is a cycle, each spin has two neighbours, so its conditional
+mean given all the others is a function of two spins and therefore affine in them; the first arXiv version of the
+paper of Lauritzen, Uhler and Zwiernik (arXiv:1905.00516v1, Proposition~5.3, a statement not kept in the published
+version~\cite{LUZ21}) proves in this way, with the criterion of~\cite{BSS04}, that the correlation matrix of a zero-field ferromagnet on a cycle is an
+inverse M-matrix. Proposition~\ref{prop:four} below is the same observation for at most two conditioning spins
+on any graph. To our knowledge, for a general graph the statement for two or three conditioning spins is new.
+
+\emph{What is new.} Theorem~\ref{thm:main} for $|W|=4$ and $|W|=5$, for any five spins of any finite
+ferromagnet, which contains the case of models with at most five sites. The case $|W|=4$ uses only the FKG inequality
+and the symmetry $s\mapsto-s$ (Proposition~\ref{prop:four}). The case $|W|=5$ needs one more input: the cubic
+coefficient of the conditional mean of a spin given three others is nonpositive (Proposition~\ref{prop:cubic}). This
+is a statement about the magnetisation of a ferromagnet in three field directions, and its proof in
+Section~\ref{sec:cubic} is the main part of the paper. For six spins there are four conditioning spins and four
+cubic coefficients in each conditional mean, and the argument given here does not decide the sign; we do not treat
+that case.
+
+\emph{Why the cubic coefficient is negative.} For a single spin in a field $h$ the mean is $\tanh h$, which is
+concave on $h\ge0$: a field that is already strong gains little from a further push. Given three neighbouring spins
+$s_1,s_2,s_3$, a spin feels the field $s_1v_1+s_2v_2+s_3v_3$, and saturation makes its mean at $s_1=s_2=s_3=1$
+smaller than the linear extrapolation from the three configurations with one spin reversed. In the expansion of the
+conditional mean in monomials this deficit is the coefficient of $s_1s_2s_3$. Proposition~\ref{prop:cubic} says
+that the same holds when the three spins act on $x$ through an arbitrary ferromagnet.
+
+The symbols of the paper are collected, with the place where each is defined, in the
+\hyperref[tab:notation]{table of notation} at the end.
+
+\section{Notation and the inequalities used}\label{sec:tools}
+
+For $A\subset V$ write $s_A=\prod_{u\in A}s_u$. For a finite set $\Lambda$, couplings $K=(K_{uv})$ on $\Lambda$ and a
+field $h\in\R^\Lambda$, let
+\[
+  Z_\Lambda(K,h)=\sum_{s\in\{-1,1\}^\Lambda}\exp\Bigl(\sum_{\{u,v\}\subset\Lambda}K_{uv}s_us_v+\sum_{u\in\Lambda}h_us_u\Bigr)
+\]
+and let $\la\cdot\ra_{\Lambda,K,h}$ be the corresponding expectation. For a subset $S\subset\Lambda$ the model on $S$
+uses the restrictions of $K$ and $h$ to $S$; we write $Z_S(h)$ and $\la\cdot\ra_{S,h}$ when the couplings are
+understood, and $Z_\emptyset=1$. Inequalities between vectors are coordinatewise, and $|h|=(|h_u|)_u$. We use four
+classical facts, always with $K\ge0$.
+
+\begin{enumerate}
+\item[(G1)] Griffiths' first inequality~\cite{Gri67,KS68}: if $h\ge0$ then $\la s_A\ra_{\Lambda,K,h}\ge0$ for every
+$A\subset\Lambda$.
+\item[(G2)] Griffiths' second inequality~\cite{Gri67,KS68}: if $h\ge0$ then $\la s_A\ra_{\Lambda,K,h}$ is nondecreasing
+in every $K_{uv}$ and every $h_u$. In particular, for $A\subset S\subset S'\subset\Lambda$ we have
+$\la s_A\ra_{S,h}\le\la s_A\ra_{S',h}$, because the model on $S$ is the model on $S'$ with the couplings and fields
+that touch $S'\setminus S$ set to zero.
+\item[(F)] The FKG inequality~\cite{FKG71}: for every $h\in\R^\Lambda$, of any signs, two functions on
+$\{-1,1\}^\Lambda$ that are nondecreasing in every coordinate have nonnegative covariance under
+$\la\cdot\ra_{\Lambda,K,h}$. In the same paper: if $\nu$ is a positive probability measure on the subsets of a finite
+set with
+\[
+  \nu(P\cup Q)\,\nu(P\cap Q)\ge\nu(P)\,\nu(Q)\qquad\text{for all }P,Q,
+\]
+then two functions that are nondecreasing for inclusion have nonnegative covariance under $\nu$.
+\item[(C)] Comparison in the field (a case of Ginibre's inequality~\cite{Gin70}): for every $h\in\R^\Lambda$ and
+$A\subset\Lambda$, $\ |\la s_A\ra_{\Lambda,K,h}|\le\la s_A\ra_{\Lambda,K,|h|}$.
+\end{enumerate}
+
+For completeness, here is the proof of (C). Let $s$ have field $h$ and let $t$ be an independent copy with field
+$|h|$, and put $q_u=s_ut_u$. Then $t_A\mp s_A=t_A(1\mp q_A)$, and the joint weight of $(t,q)$ is
+$\exp\bigl(\sum K_{uv}(1+q_uq_v)t_ut_v+\sum(|h_u|+h_uq_u)t_u\bigr)$. For fixed $q$ all coefficients of this exponent,
+as a polynomial in $t$, are nonnegative, so the sum over $t$ of $t_A$ times the weight is nonnegative by (G1). Since
+$1\mp q_A\ge0$, summing over $q$ gives $\la s_A\ra_{|h|}\mp\la s_A\ra_h\ge0$.
+
+\section{The two terms of the partial covariance}\label{sec:split}
+
+Fix $W\subset V$, distinct $a,b\in W$, and $R=W\setminus\{a,b\}$. Let $\Pi$ be the orthogonal projection of
+$L^2(\mu)$ onto the span of $\{s_r:r\in R\}$. Writing $G_W$ in blocks along $\{a,b\}$ and $R$, the $\{a,b\}$ block of
+$G_W^{-1}$ is the inverse of the Schur complement, which is the Gram matrix of the residuals $s_a-\Pi s_a$ and
+$s_b-\Pi s_b$. Hence
+\begin{equation}\label{eq:schur}
+  (G_W^{-1})_{ab}=-\frac{\Sigma_{ab}}{\Sigma_{aa}\Sigma_{bb}-\Sigma_{ab}^2},\qquad
+  \Sigma_{xy}=\la (s_x-\Pi s_x)(s_y-\Pi s_y)\ra ,
+\end{equation}
+and the denominator is positive. Theorem~\ref{thm:main} is the statement $\Sigma_{ab}\ge0$. No constant is needed in
+the regression: every spin is an odd function of $s$, so it is orthogonal to constants.
+
+Let $f_x=\E[s_x\mid s_R]$ for $x\in\{a,b\}$, a function of $s_R\in\{-1,1\}^R$, and $f_x^\perp=f_x-\Pi f_x$.
+
+\begin{lemma}\label{lem:split}
+Write $\Cov(\cdot,\cdot\mid s_R)$ for the conditional covariance given $s_R$. Then
+\[
+  \Sigma_{ab}=\bigl\la\Cov(s_a,s_b\mid s_R)\bigr\ra+\la f_a^\perp f_b^\perp\ra ,
+\]
+and the first term is nonnegative.
+\end{lemma}
+
+\begin{proof}
+For $r\in R$ we have $\la s_xs_r\ra=\la f_xs_r\ra$, so $\Pi s_x=\Pi f_x$ and
+$s_x-\Pi s_x=(s_x-f_x)+f_x^\perp$. The function $s_x-f_x$ has conditional mean zero given $s_R$, and $f_y^\perp$ is a
+function of $s_R$, so the two cross terms vanish, and $\la(s_a-f_a)(s_b-f_b)\ra$ is the mean of the conditional
+covariance. Given $s_R$, the spins of $\Lambda=V\setminus R$ form an Ising model on $\Lambda$ with the couplings of
+$J$ inside $\Lambda$ and the field $h_u=\sum_{r\in R}J_{ur}s_r$, whose signs are arbitrary. The functions $s_a$ and
+$s_b$ are nondecreasing, so $\Cov(s_a,s_b\mid s_R)\ge0$ by (F).
+\end{proof}
+
+Lemma~\ref{lem:split} is the decomposition behind a criterion of Baba, Shibata and Sibuya~\cite{BSS04}: the
+partial and the mean conditional covariance agree when the conditional means are affine in the conditioning
+variables. The second term is not a covariance of monotone functions, and (F) says nothing about its sign. For the Ising
+model the symmetry under $s\mapsto-s$ makes $f_x$ an odd
+function of $s_R$, and the odd functions on $\{-1,1\}^R$ are spanned by the monomials $s_A$ with $A\subset R$ and
+$|A|$ odd.
+
+\begin{proposition}[Four spins]\label{prop:four}
+If $|R|\le2$ then $f_x^\perp=0$, so $\Sigma_{ab}=\la\Cov(s_a,s_b\mid s_R)\ra\ge0$.
+\end{proposition}
+
+\begin{proof}
+For $|R|\le2$ the only odd monomials are the spins $s_r$ themselves, so $f_x$ lies in the range of $\Pi$.
+\end{proof}
+
+Now let $R=\{1,2,3\}$. The odd monomials are $s_1,s_2,s_3$ and $\chi=s_1s_2s_3$, so
+\begin{equation}\label{eq:kappa}
+  f_x=c_{x,1}s_1+c_{x,2}s_2+c_{x,3}s_3+\kappa_x\chi\quad(c_{x,i},\kappa_x\in\R),\qquad
+  \kappa_x=\frac18\sum_{s_R\in\{-1,1\}^3}s_1s_2s_3\,f_x(s_R),
+\end{equation}
+and $f_x^\perp=\kappa_x(\chi-\Pi\chi)$. Therefore
+\begin{equation}\label{eq:product}
+  \la f_a^\perp f_b^\perp\ra=\kappa_a\kappa_b\,\la(\chi-\Pi\chi)^2\ra .
+\end{equation}
+
+\begin{proposition}[The cubic coefficient]\label{prop:cubic}
+For every $x\in V\setminus R$, $\kappa_x\le0$.
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For $|W|\le4$ this is Lemma~\ref{lem:split} and Proposition~\ref{prop:four}. For $|W|=5$, by
+Proposition~\ref{prop:cubic} the product $\kappa_a\kappa_b$ is nonnegative, so both terms of Lemma~\ref{lem:split}
+are nonnegative by~\eqref{eq:product}, and $\Sigma_{ab}\ge0$. The claim follows from~\eqref{eq:schur}.
+\end{proof}
+
+Corollary~\ref{cor:partial} is the same statement, since the partial correlation of $s_a$ and $s_b$ given $s_R$ is
+$\Sigma_{ab}/\sqrt{\Sigma_{aa}\Sigma_{bb}}$ with $W=R\cup\{a,b\}$.
+
+\section{The cubic coefficient}\label{sec:cubic}
+
+Here we prove Proposition~\ref{prop:cubic}. Put $\Lambda=V\setminus R$, fix $x\in\Lambda$, and let
+$v_i=(J_{ui})_{u\in\Lambda}\ge0$ for $i=1,2,3$. Let
+\[
+  m(h)=\la s_x\ra_{\Lambda,J,h},\qquad h\in\R^\Lambda,
+\]
+be the magnetisation at $x$ of the model on $\Lambda$ in the field $h$; it is an odd function of $h$. As in the proof
+of Lemma~\ref{lem:split}, $f_x(s_R)=m(s_1v_1+s_2v_2+s_3v_3)$. The summand in~\eqref{eq:kappa} is even in $s_R$, so we
+may sum over $s_3=1$ only and double. With
+\[
+  H(w)=m(v_3+w)+m(v_3-w),\qquad w\in\R^\Lambda,
+\]
+and the oddness of $m$ this gives
+\begin{equation}\label{eq:kappaH}
+  \kappa_x=\tfrac14\bigl(H(v_1+v_2)-H(v_1-v_2)\bigr).
+\end{equation}
+Since $v_1+v_2\ge|v_1-v_2|$, Proposition~\ref{prop:cubic} follows from the next statement, in which the vector $v_3$
+enters only through $v_3\ge0$.
+
+\begin{proposition}\label{prop:H}
+If $u,w\in\R^\Lambda$ and $u\ge|w|$, then $H(u)\le H(w)$.
+\end{proposition}
+
+When $\Lambda=\{x\}$ this says that $\tanh(v+u)+\tanh(v-u)\le\tanh(v+w)+\tanh(v-w)$ for $v\ge0$ and $u\ge|w|$, which
+holds because $t\mapsto\tanh(v+t)+\tanh(v-t)$ is even and nonincreasing on $t\ge0$. In general $H$ is not a function
+of one variable and we argue through a duplicated system.
+
+\subsection{Duplication}
+
+Let $\sigma$ and $\sigma'$ be independent, $\sigma$ distributed as the model on $\Lambda$ with couplings $J$ and field
+$v_3+w$, and $\sigma'$ as the model with couplings $J$ and field $v_3-w$. Then
+$H(w)=\E[\sigma_x+\sigma'_x]$. Put $\eta_u=\sigma_u\sigma'_u$, $P=\{u\in\Lambda:\eta_u=1\}$ and $N=\Lambda\setminus P$.
+Since $\sigma'_u=\eta_u\sigma_u$,
+\[
+  J_{uv}(\sigma_u\sigma_v+\sigma'_u\sigma'_v)=J_{uv}(1+\eta_u\eta_v)\sigma_u\sigma_v,\qquad
+  (v_3+w)_u\sigma_u+(v_3-w)_u\sigma'_u=\bigl((1+\eta_u)(v_3)_u+(1-\eta_u)w_u\bigr)\sigma_u .
+\]
+So the joint weight of $(\sigma,\eta)$ is the product of a weight for $\sigma$ on $P$, with couplings $2J$ and field
+$2v_3$, and a weight for $\sigma$ on $N$, with couplings $2J$ and field $2w$; no coupling between $P$ and $N$
+remains. From now on all models carry the couplings $2J$, and $Z_S(h)$, $\la\cdot\ra_{S,h}$ refer to them. We
+conclude that the law of $P$ is
+\begin{equation}\label{eq:nu}
+  \nu_w(P)=\frac{Z_P(2v_3)\,Z_{\Lambda\setminus P}(2w)}{\sum_{Q\subset\Lambda}Z_Q(2v_3)\,Z_{\Lambda\setminus Q}(2w)},
+\end{equation}
+that given $P$ the restriction of $\sigma$ to $P$ is the model on $P$ with field $2v_3$, and that
+$\sigma_x+\sigma'_x=(1+\eta_x)\sigma_x$. Hence
+\begin{equation}\label{eq:Hrep}
+  H(w)=\sum_{P\subset\Lambda}\nu_w(P)\,\Phi(P),\qquad \Phi(P)=2\cdot\mathbf 1[x\in P]\,\la s_x\ra_{P,2v_3}.
+\end{equation}
+The function $\Phi$ does not depend on $w$. All partition functions here are positive, also for fields of mixed
+signs, so $\nu_w$ is a positive measure on the subsets of $\Lambda$.
+
+\subsection{Three lemmas}
+
+The proof of Proposition~\ref{prop:H} compares the measures $\nu_w$ for different $w$. It needs the monotonicity
+of $\Phi$, a correlation inequality for $\nu_w$, and the monotonicity in $S$ of two ratios of partition functions.
+
+\begin{lemma}\label{lem:Phi}
+$\Phi$ is nonnegative and nondecreasing for inclusion.
+\end{lemma}
+
+\begin{proof}
+Since $v_3\ge0$, $\la s_x\ra_{P,2v_3}\ge0$ by (G1), and for $x\in P\subset P'$ we have
+$\la s_x\ra_{P,2v_3}\le\la s_x\ra_{P',2v_3}$ by (G2).
+\end{proof}
+
+For $S\subset\Lambda$, $y\in\Lambda\setminus S$ and $h\in\R^\Lambda$, summing over the spin at $y$ first gives
+\begin{equation}\label{eq:add}
+  \frac{Z_{S\cup\{y\}}(h)}{Z_S(h)}=\la F_{S,y,h}\ra_{S,h},\qquad
+  F_{S,y,h}(s)=2\cosh\Bigl(h_y+\sum_{u\in S}2J_{yu}s_u\Bigr).
+\end{equation}
+Writing $e^{\pm2J_{yu}s_u}=\cosh2J_{yu}\pm s_u\sinh2J_{yu}$ and expanding the product,
+\begin{equation}\label{eq:expand}
+  F_{S,y,h}=\sum_{A\subset S}\alpha_A(h_y)\,s_A,\qquad
+  \alpha_A(t)=2\prod_{u\in A}\sinh2J_{yu}\prod_{u\in S\setminus A}\cosh2J_{yu}\cdot
+  \begin{cases}\cosh t,&|A|\text{ even},\\ \sinh t,&|A|\text{ odd}.\end{cases}
+\end{equation}
+For $t\ge0$ all the coefficients $\alpha_A(t)$ are nonnegative, and $|\alpha_A(t)|\le\alpha_A(|t|)$ for every $t$.
+
+\begin{lemma}\label{lem:super}
+For $h\ge0$ the function $S\mapsto\log Z_S(h)$ is supermodular on the subsets of $\Lambda$. Consequently, for
+$w\ge0$ the measure $\nu_w$ satisfies $\nu_w(P\cup Q)\,\nu_w(P\cap Q)\ge\nu_w(P)\,\nu_w(Q)$ for all $P,Q$.
+\end{lemma}
+
+\begin{proof}
+It is enough to show that the increment $\log Z_{S\cup\{y\}}(h)-\log Z_S(h)$ does not decrease when a point
+$z\notin S\cup\{y\}$ is added to $S$; supermodularity follows by adding the points of a set one at a time. By
+\eqref{eq:add} and~\eqref{eq:expand}, the increment for $S\cup\{z\}$ is the logarithm of
+\[
+  \la F_{S\cup\{z\},y,h}\ra_{S\cup\{z\},h}\ \ge\ \cosh(2J_{yz})\,\la F_{S,y,h}\ra_{S\cup\{z\},h}
+  \ \ge\ \la F_{S,y,h}\ra_{S\cup\{z\},h}\ \ge\ \la F_{S,y,h}\ra_{S,h}.
+\]
+The first inequality drops the terms of~\eqref{eq:expand} with $z\in A$, which have nonnegative coefficients and
+nonnegative expectations by (G1); the remaining terms are those of $F_{S,y,h}$ times $\cosh2J_{yz}$. The last
+inequality is (G2), term by term. For the second statement, $\log\nu_w(P)$ is, up to a constant, the sum of
+$\log Z_P(2v_3)$ and $\log Z_{\Lambda\setminus P}(2w)$. The first is supermodular in $P$ since $v_3\ge0$, and the
+second is supermodular in $\Lambda\setminus P$, hence in $P$, since $w\ge0$.
+\end{proof}
+
+\begin{lemma}\label{lem:ratio}
+\begin{enumerate}
+\item[(i)] If $u\ge w\ge0$, then $S\mapsto Z_S(2u)/Z_S(2w)$ is nondecreasing for inclusion.
+\item[(ii)] For every $w\in\R^\Lambda$, $S\mapsto Z_S(2w)/Z_S(2|w|)$ is nonincreasing for inclusion.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) For $h\ge0$, $S\subset\Lambda$ and $y\notin S$, the derivative of
+$\log Z_{S\cup\{y\}}(h)-\log Z_S(h)$ in $h_z$ is $\la s_z\ra_{S\cup\{y\},h}-\la s_z\ra_{S,h}\ge0$ for $z\in S$ by (G2),
+and it is $\la s_y\ra_{S\cup\{y\},h}\ge0$ for $z=y$ by (G1). So the increment is nondecreasing in $h$ on the
+nonnegative cone, and $Z_{S\cup\{y\}}(2u)/Z_S(2u)\ge Z_{S\cup\{y\}}(2w)/Z_S(2w)$.
+
+(ii) By~\eqref{eq:add}, \eqref{eq:expand}, the bound $|\alpha_A(t)|\le\alpha_A(|t|)$ and (C),
+\[
+  \frac{Z_{S\cup\{y\}}(2w)}{Z_S(2w)}=\sum_{A\subset S}\alpha_A(2w_y)\la s_A\ra_{S,2w}
+  \le\sum_{A\subset S}\alpha_A(2|w_y|)\la s_A\ra_{S,2|w|}=\frac{Z_{S\cup\{y\}}(2|w|)}{Z_S(2|w|)} .
+\]
+Both sides are positive, so the ratio in (ii) does not increase when $y$ is added to $S$.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:H}}
+
+Let $u\ge|w|$. We show $H(u)\le H(|w|)\le H(w)$.
+
+\emph{First inequality.} By~\eqref{eq:nu}, $\nu_u(P)$ is proportional to $\nu_{|w|}(P)\,g(P)$, where
+\[
+  g(P)=\frac{Z_{\Lambda\setminus P}(2u)}{Z_{\Lambda\setminus P}(2|w|)}
+\]
+is positive and, by Lemma~\ref{lem:ratio}(i), nonincreasing in $P$. By Lemma~\ref{lem:super} and (F),
+nondecreasing functions are positively correlated under $\nu_{|w|}$. Since $\Phi$ is nondecreasing
+(Lemma~\ref{lem:Phi}), \eqref{eq:Hrep} gives
+\[
+  H(u)=\frac{\sum_P\nu_{|w|}(P)\Phi(P)g(P)}{\sum_P\nu_{|w|}(P)g(P)}\le\sum_P\nu_{|w|}(P)\Phi(P)=H(|w|).
+\]
+
+\emph{Second inequality.} Likewise $\nu_w(P)$ is proportional to $\nu_{|w|}(P)\,\rho(P)$, where
+\[
+  \rho(P)=\frac{Z_{\Lambda\setminus P}(2w)}{Z_{\Lambda\setminus P}(2|w|)}
+\]
+is positive and, by Lemma~\ref{lem:ratio}(ii), nondecreasing in $P$. The same correlation inequality under
+$\nu_{|w|}$ now gives
+\[
+  H(w)=\frac{\sum_P\nu_{|w|}(P)\Phi(P)\rho(P)}{\sum_P\nu_{|w|}(P)\rho(P)}\ge\sum_P\nu_{|w|}(P)\Phi(P)=H(|w|).
+\]
+This proves Proposition~\ref{prop:H}, and with~\eqref{eq:kappaH} Proposition~\ref{prop:cubic}. \qed
+
+\section{Remarks}
+
+The first remark shows that the couplings inside the conditioning set play no role in the proof. The second
+records two statements that the proof does not reach.
+
+\begin{remark}[Interactions inside $R$]\label{rem:tilt}
+The conditional law of the spins outside $R$ given $s_R$ does not depend on the couplings between the points of $R$.
+Neither do $f_a$, $f_b$, the sign of the first term of Lemma~\ref{lem:split}, or the factorisation
+\eqref{eq:product}. So for $|W|\le5$ the conclusion $(G_W^{-1})_{ab}\le0$ holds for the pair $a,b$ when the
+couplings inside $R=W\setminus\{a,b\}$ have arbitrary signs, and more generally when $\mu$ is multiplied by any
+positive even function of $s_R$.
+\end{remark}
+
+\begin{remark}[What the proof does not cover]\label{rem:sharp}
+(a) Ising spins are needed. Replace the spins by spin-one variables with values $-1,0,1$ and single-site weights
+$1,\lambda,1$, keeping the measure proportional to $\exp(\sum J_{uv}s_us_v)$ times the single-site weights. On the
+four-cycle $0,1,2,3$ with $J_{01}=0.319$, $J_{03}=0.355$, $J_{12}=3.561$, $J_{23}=3.549$ and $\lambda=4.2$ one
+finds $(G^{-1})_{02}=2.9\times10^{-4}>0$, while for $\lambda=4$ the same entry is
+$-4.1\times10^{-4}$, both rounded to two digits. The values come from a floating-point enumeration of the $81$ configurations (the
+script \texttt{check\_note.py} with the source); the correlation matrix has condition number about $66$, so the
+signs are far above rounding error. Here an odd
+function of two spins need not be linear, so Proposition~\ref{prop:four} is not available. This model is
+ferromagnetic and satisfies the FKG inequality, so those two properties do not suffice for Theorem~\ref{thm:main}.
+
+(b) For $|R|=4$ the conditional mean $f_x$ has four cubic coefficients, one for each triple in $R$, and the second
+term of Lemma~\ref{lem:split} becomes a quadratic form in them. In numerical examples the matrix of this form has
+entries of both signs, so the signs of the coefficients would not be enough, and the argument of
+Section~\ref{sec:cubic} does not decide the sign of the form.
+\end{remark}
+
+\section*{Open problems}
+\begin{enumerate}
+\item \emph{Six spins and beyond.} Is every off-diagonal entry of $G_W^{-1}$ nonpositive for every $W$? This is
+Sokal's question~\cite[Section~5, item~1a]{Sok82} for the zero-field Ising ferromagnet; besides
+Theorem~\ref{thm:main} it is known when the graph is a cycle (arXiv:1905.00516v1, Proposition~5.3). For
+$|W|=6$ the term $\la f_a^\perp f_b^\perp\ra$ is a quadratic form in four cubic coefficients
+(Remark~\ref{rem:sharp}(b)), and the proof above controls only the sign of one coefficient at a time.
+\item \emph{Couplings inside the conditioning set.} By Remark~\ref{rem:tilt} the sign for five spins does not use
+the couplings inside $R$. Does the same hold for six spins, or must the couplings inside $R$ be ferromagnetic there?
+The duplication argument never looks at the law of $s_R$, so it cannot tell the two cases apart.
+\item \emph{Other single-site measures.} For spin-one variables with weights $1,\lambda,1$ the example of
+Remark~\ref{rem:sharp}(a) has $\lambda=4.2$, and $\lambda=4$ is the value up to which the single-site magnetisation
+$2\sinh h/(\lambda+2\cosh h)$ is concave on $h\ge0$. Does Theorem~\ref{thm:main} hold for every even single-site
+measure whose magnetisation is concave on $h\ge0$? Proposition~\ref{prop:four} uses that an odd function of two
+spins is linear, which is special to spins $\pm1$.
+\item \emph{External field.} With a field $h\ge0$ the spins are not centred and the conditional means are not odd,
+so even the case of two conditioning spins is not covered. For which sets $W$ does the inverse of the covariance
+matrix keep nonpositive off-diagonal entries?
+\item \emph{A quantitative form.} Proposition~\ref{prop:H} gives $H(u)\le H(w)$ for $u\ge|w|$ with no rate. Is
+there a lower bound on $H(w)-H(u)$ in terms of correlations of the model on $\Lambda$, giving a lower bound on
+$-\kappa_x$?
+\end{enumerate}
+
+\section*{Code and data availability}
+No data were generated. A short script that checks~\eqref{eq:kappaH}, the sign of $\kappa_x$ and the sign in
+Theorem~\ref{thm:main} on random graphs with seven vertices, and that evaluates the example of
+Remark~\ref{rem:sharp}(a), accompanies the source of this paper.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex
+Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This work is part of the author's research project on AI systems proving mathematical problems. The author
+directed the research. Anthropic Claude agents found and proved Lemma~\ref{lem:split},
+Proposition~\ref{prop:four}, Proposition~\ref{prop:cubic} and Proposition~\ref{prop:H}, checked one another's proofs,
+ran the numerical checks and prepared the manuscript. The question is Sokal's~\cite{Sok82}. The inequalities used are those of
+Griffiths~\cite{Gri67}, Kelly and Sherman~\cite{KS68}, Fortuin, Kasteleyn and Ginibre~\cite{FKG71} and
+Ginibre~\cite{Gin70}. The link between total positivity and M-matrices for Gaussian vectors is due to Karlin and
+Rinott~\cite{KR80,KR83}; total positivity of binary and Ising models is studied by Fallat, Lauritzen, Sadeghi,
+Uhler, Wermuth and Zwiernik~\cite{FLSUWZ17} and by Lauritzen, Uhler and Zwiernik~\cite{LUZ21}. The author is
+responsible for the claims and references. No proof assistant was used.
+
+\phantomsection\section*{Table of notation}\label{tab:notation}
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.0}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.24\linewidth}>{\raggedright\arraybackslash}p{.52\linewidth}>{\raggedright\arraybackslash}p{.18\linewidth}@{}}
+\hline
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Where defined} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Where defined} \\
+\hline
+\endhead
+$\mu$, $\la\cdot\ra$ & Ising measure with couplings $J\ge0$, no field, and its expectation & \eqref{eq:mu} \\
+$G_W$ & correlation matrix of the spins in $W$ & Section~1 \\
+$s_A$ & product of the spins in $A$ & Section~\ref{sec:tools} \\
+$Z_S(h)$, $\la\cdot\ra_{S,h}$ & partition function and expectation of the model on $S$ in the field $h$ &
+Section~\ref{sec:tools} \\
+$R$, $\Lambda$ & conditioning set $W\setminus\{a,b\}$ and its complement $V\setminus R$ & Sections~\ref{sec:split},
+\ref{sec:cubic} \\
+$\Pi$ & projection on the span of $s_r$, $r\in R$ & Section~\ref{sec:split} \\
+$\Sigma_{xy}$ & covariance of the regression residuals of $s_x$, $s_y$ & \eqref{eq:schur} \\
+$f_x$, $f_x^\perp$ & conditional mean of $s_x$ given $s_R$, and its part orthogonal to the spins of $R$ &
+Section~\ref{sec:split} \\
+$\chi$, $\kappa_x$ & the product $s_1s_2s_3$ and its coefficient in $f_x$ & \eqref{eq:kappa} \\
+$v_i$ & couplings between $i\in R$ and the points of $\Lambda$ & Section~\ref{sec:cubic} \\
+$m(h)$ & magnetisation at $x$ of the model on $\Lambda$ in the field $h$ & Section~\ref{sec:cubic} \\
+$H(w)$ & $m(v_3+w)+m(v_3-w)$ & Section~\ref{sec:cubic} \\
+$P$, $N$ & sets where the two copies agree and disagree & Section~\ref{sec:cubic} \\
+$\nu_w$ & law of $P$ & \eqref{eq:nu} \\
+$\Phi$ & $2\cdot\mathbf 1[x\in P]\la s_x\ra_{P,2v_3}$ & \eqref{eq:Hrep} \\
+$F_{S,y,h}$, $\alpha_A$ & the function whose mean is $Z_{S\cup\{y\}}/Z_S$, and its coefficients &
+\eqref{eq:add}, \eqref{eq:expand} \\
+\hline
+\end{longtable}
+\endgroup
+
+\begin{thebibliography}{99}
+\raggedright\small
+\bibitem{BSS04} K.~Baba, R.~Shibata and M.~Sibuya, \emph{Partial correlation and conditional correlation as
+measures of conditional independence}, Aust. N. Z. J. Stat. \textbf{46} (2004), no.~4, 657--664,
+\doi{10.1111/j.1467-842X.2004.00360.x}.
+\bibitem{FLSUWZ17} S.~Fallat, S.~Lauritzen, K.~Sadeghi, C.~Uhler, N.~Wermuth and P.~Zwiernik, \emph{Total positivity
+in Markov structures}, Ann. Statist. \textbf{45} (2017), no.~3, 1152--1184, \doi{10.1214/16-AOS1478},
+\arxiv{1510.01290}.
+\bibitem{FKG71} C.~M.~Fortuin, P.~W.~Kasteleyn and J.~Ginibre, \emph{Correlation inequalities on some partially
+ordered sets}, Comm. Math. Phys. \textbf{22} (1971), 89--103, \doi{10.1007/BF01651330}.
+\bibitem{Gin70} J.~Ginibre, \emph{General formulation of Griffiths' inequalities}, Comm. Math. Phys. \textbf{16}
+(1970), 310--328, \doi{10.1007/BF01646537}.
+\bibitem{Gri67} R.~B.~Griffiths, \emph{Correlations in Ising ferromagnets. I}, J. Math. Phys. \textbf{8} (1967),
+478--483, \doi{10.1063/1.1705219}.
+\bibitem{Joh82} C.~R.~Johnson, \emph{Inverse $M$-matrices}, Linear Algebra Appl. \textbf{47} (1982), 195--216,
+\doi{10.1016/0024-3795(82)90238-5}.
+\bibitem{KR80} S.~Karlin and Y.~Rinott, \emph{Classes of orderings of measures and related correlation inequalities.
+I. Multivariate totally positive distributions}, J. Multivariate Anal. \textbf{10} (1980), no.~4, 467--498,
+\doi{10.1016/0047-259X(80)90065-2}.
+\bibitem{KR83} S.~Karlin and Y.~Rinott, \emph{M-matrices as covariance matrices of multinormal distributions}, Linear
+Algebra Appl. \textbf{52/53} (1983), 419--438, \doi{10.1016/0024-3795(83)80027-5}.
+\bibitem{KS68} D.~G.~Kelly and S.~Sherman, \emph{General Griffiths' inequalities on correlations in Ising
+ferromagnets}, J. Math. Phys. \textbf{9} (1968), 466--484, \doi{10.1063/1.1664600}.
+\bibitem{LUZ21} S.~Lauritzen, C.~Uhler and P.~Zwiernik, \emph{Total positivity in exponential families with
+application to binary variables}, Ann. Statist. \textbf{49} (2021), no.~3, 1436--1459, \doi{10.1214/20-AOS2007},
+\arxiv{1905.00516}.
+\bibitem{Sok82} A.~D.~Sokal, \emph{An alternate constructive approach to the $\varphi^4_3$ quantum field theory,
+and a possible destructive approach to $\varphi^4_4$}, Ann. Inst. H. Poincar\'e Sect. A (N.S.) \textbf{37} (1982),
+no.~4, 317--398, \url{http://www.numdam.org/item/AIHPA_1982__37_4_317_0/}.
+\end{thebibliography}
+
+
+\end{document}
